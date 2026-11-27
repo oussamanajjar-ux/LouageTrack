@@ -7,4 +7,9 @@
     <string name="login_button">Connexion</string>
     <string name="login_error_empty">Veuillez saisir un nom d\'utilisateur</string>
     <string name="routes_title">Trajets</string>
+    <string name="routes_search_hint">Rechercher une ville</string>
+    <string name="routes_logout">Déconnexion</string>
+    <string name="routes_empty">Aucun trajet trouvé</string>
+    <string name="routes_count">%1$d trajet(s) trouvé(s)</string>
+    <string name="filter_all">Tous</string>
 </resources>
