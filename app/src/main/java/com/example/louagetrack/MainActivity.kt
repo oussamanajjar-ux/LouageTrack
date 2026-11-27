@@ -12,6 +12,8 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val trajets = com.example.louagetrack.data.TrajetRepository.chargerDepuisJSON(this)
+            android.util.Log.d("LOUAGE", "Trajets chargés : ${trajets.size}")
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets

@@ -1,0 +1,14 @@
+{
+  "trajets": [
+    {"id": 1, "depart": "Tunis", "destination": "Sfax", "type": "Louage", "prix": 22.0, "duree": "3h 00", "station": "Station Bab Aliwa", "horaires": ["06:00", "08:30", "11:00", "14:00", "17:00"]},
+    {"id": 2, "depart": "Tunis", "destination": "Sousse", "type": "Louage", "prix": 12.5, "duree": "1h 45", "station": "Station Bab Aliwa", "horaires": ["06:30", "09:00", "12:00", "15:00", "18:00"]},
+    {"id": 3, "depart": "Tunis", "destination": "Nabeul", "type": "Louage", "prix": 6.0, "duree": "1h 15", "station": "Station Bab Aliwa", "horaires": ["07:00", "10:00", "13:00", "16:00"]},
+    {"id": 4, "depart": "Tunis", "destination": "Bizerte", "type": "Bus", "prix": 5.5, "duree": "1h 30", "station": "Gare routière Moncef Bey", "horaires": ["06:00", "09:00", "12:30", "16:00"]},
+    {"id": 5, "depart": "Tunis", "destination": "Kairouan", "type": "Bus", "prix": 9.0, "duree": "2h 15", "station": "Gare routière Moncef Bey", "horaires": ["07:30", "11:00", "14:30", "17:30"]},
+    {"id": 6, "depart": "Tunis", "destination": "Gabès", "type": "Train", "prix": 28.0, "duree": "6h 30", "station": "Gare de Tunis", "horaires": ["07:00", "21:00"]},
+    {"id": 7, "depart": "Tunis", "destination": "Sousse", "type": "Train", "prix": 10.0, "duree": "2h 30", "station": "Gare de Tunis", "horaires": ["06:00", "10:30", "15:00", "19:00"]},
+    {"id": 8, "depart": "Tunis", "destination": "La Marsa", "type": "Métro", "prix": 0.9, "duree": "0h 35", "station": "Station Tunis Marine", "horaires": ["06:00", "06:30", "07:00", "07:30", "08:00"]},
+    {"id": 9, "depart": "Tunis", "destination": "Ariana", "type": "Métro", "prix": 0.8, "duree": "0h 25", "station": "Place Barcelone", "horaires": ["06:00", "06:20", "06:40", "07:00"]},
+    {"id": 10, "depart": "Sfax", "destination": "Gabès", "type": "Louage", "prix": 14.0, "duree": "2h 00", "station": "Station Sfax Centre", "horaires": ["07:00", "10:00", "13:00", "16:00"]}
+  ]
+}
