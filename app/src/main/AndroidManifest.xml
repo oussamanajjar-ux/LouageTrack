@@ -20,6 +20,7 @@
         </activity>
 
         <activity android:name=".ui.RoutesActivity" />
+        <activity android:name=".ui.DetailActivity" />
 
     </application>
 

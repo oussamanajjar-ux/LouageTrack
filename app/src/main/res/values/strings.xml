@@ -12,4 +12,13 @@
     <string name="routes_empty">Aucun trajet trouvé</string>
     <string name="routes_count">%1$d trajet(s) trouvé(s)</string>
     <string name="filter_all">Tous</string>
+    <string name="detail_back">← Retour</string>
+    <string name="detail_station_label">Station</string>
+    <string name="detail_duration_label">Durée</string>
+    <string name="detail_price_label">Tarif</string>
+    <string name="detail_next">Prochain départ</string>
+    <string name="detail_schedules">Tous les horaires</string>
+    <string name="detail_favorite">♥ Ajouter aux favoris</string>
+    <string name="detail_no_more">Plus de départ aujourd\'hui</string>
+    <string name="detail_favorite_soon">Les favoris arrivent à l\'étape 6</string>
 </resources>

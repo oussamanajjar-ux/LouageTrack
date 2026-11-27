@@ -49,7 +49,10 @@ class RoutesActivity : AppCompatActivity() {
 
         // RecyclerView
         adapter = TrajetAdapter(tousLesTrajets) { trajet ->
-            // Step 5 will open the detail screen here
+            // Step 5: open the detail screen
+            val intent = Intent(this, DetailActivity::class.java)
+            intent.putExtra("TRAJET", trajet)
+            startActivity(intent)
             Toast.makeText(
                 this,
                 "${trajet.depart} → ${trajet.destination}",
