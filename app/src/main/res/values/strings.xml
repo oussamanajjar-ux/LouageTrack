@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">LouageTrack</string>
+    <string name="login_title">LouageTrack</string>
+    <string name="login_subtitle">Louage, bus, train et métro en Tunisie</string>
+    <string name="login_hint_user">Nom d\'utilisateur</string>
+    <string name="login_remember">Se souvenir de moi</string>
+    <string name="login_button">Connexion</string>
+    <string name="login_error_empty">Veuillez saisir un nom d\'utilisateur</string>
+    <string name="routes_title">Trajets</string>
 </resources>
