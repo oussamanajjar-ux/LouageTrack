@@ -30,7 +30,11 @@ class RoutesActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_routes)
-
+        fun onResume() {
+            super.onResume()
+            // Recompute the "Dans X min" badges when coming back to this screen
+            appliquerFiltres()
+        }
         etSearch = findViewById(R.id.etSearch)
         tvEmpty = findViewById(R.id.tvEmpty)
         tvCount = findViewById(R.id.tvCount)
@@ -75,6 +79,7 @@ class RoutesActivity : AppCompatActivity() {
             override fun afterTextChanged(s: Editable?) = appliquerFiltres()
             override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
             override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+
         })
 
         // Favorites screen

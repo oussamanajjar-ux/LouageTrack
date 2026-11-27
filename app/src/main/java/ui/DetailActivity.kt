@@ -1,19 +1,19 @@
 package com.example.louagetrack.ui
 
-import com.example.louagetrack.data.FavorisDBHelper
 import android.content.res.ColorStateList
-import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import com.example.louagetrack.R
+import com.example.louagetrack.data.FavorisDBHelper
 import com.example.louagetrack.model.Trajet
+import com.example.louagetrack.util.HoraireUtils
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
-import java.util.Calendar
 
 class DetailActivity : AppCompatActivity() {
 
@@ -44,26 +44,32 @@ class DetailActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvDuree).text = trajet.duree
         findViewById<TextView>(R.id.tvPrix).text = String.format("%.1f DT", trajet.prix)
 
-        // Next departure
-        val prochain = prochainDepart(trajet.horaires)
+        // Next departure with countdown
+        val prochain = HoraireUtils.prochainDepart(trajet.horaires)
         findViewById<TextView>(R.id.tvNext).text =
-            prochain ?: getString(R.string.detail_no_more)
+            if (prochain == null) {
+                getString(R.string.detail_no_more)
+            } else {
+                val minutes = HoraireUtils.minutesAvant(prochain)
+                "$prochain · ${HoraireUtils.texteDans(this, minutes)}"
+            }
 
-        // Schedules as chips, next one highlighted
+        // Schedules as chips, next one highlighted with the theme colors
         val chipGroup = findViewById<ChipGroup>(R.id.chipHoraires)
         trajet.horaires.forEach { h ->
             val chip = Chip(this).apply {
                 text = h
                 isCheckable = false
                 if (h == prochain) {
-                    chipBackgroundColor = ColorStateList.valueOf(Color.parseColor("#6750A4"))
-                    setTextColor(Color.WHITE)
+                    chipBackgroundColor = ColorStateList.valueOf(
+                        ContextCompat.getColor(context, R.color.lt_primary)
+                    )
+                    setTextColor(ContextCompat.getColor(context, R.color.lt_on_primary))
                 }
             }
             chipGroup.addView(chip)
         }
 
-        // Buttons
         // Buttons
         findViewById<MaterialButton>(R.id.btnBack).setOnClickListener { finish() }
 
@@ -88,23 +94,6 @@ class DetailActivity : AppCompatActivity() {
             }
             majBouton()
         }
-        }
-    }
-
-    // Returns the first schedule after the current time, or null if none is left today
-    private fun prochainDepart(horaires: List<String>): String? {
-        val now = Calendar.getInstance()
-        val minutesNow = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE)
-
-        return horaires
-            .sortedBy { enMinutes(it) }
-            .firstOrNull { enMinutes(it) >= minutesNow }
-    }
-
-    // "14:30" -> 870
-    private fun enMinutes(heure: String): Int {
-        val parts = heure.split(":")
-        return parts[0].toInt() * 60 + parts[1].toInt()
     }
 
     private fun iconePour(type: String) = when (type) {
@@ -114,3 +103,4 @@ class DetailActivity : AppCompatActivity() {
         "Métro" -> "🚇"
         else -> "🚏"
     }
+}

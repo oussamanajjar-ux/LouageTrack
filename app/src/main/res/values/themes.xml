@@ -1,8 +1,11 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.LouageTrack" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/lt_primary</item>
+        <item name="colorOnPrimary">@color/lt_on_primary</item>
+        <item name="colorPrimaryContainer">@color/lt_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/lt_on_primary_container</item>
+        <item name="colorSecondary">@color/lt_secondary</item>
+        <item name="colorOnSecondary">@color/lt_on_secondary</item>
     </style>
 
     <style name="Theme.LouageTrack" parent="Base.Theme.LouageTrack" />

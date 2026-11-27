@@ -29,4 +29,8 @@
     <string name="favoris_empty">Aucun favori pour le moment</string>
     <string name="favoris_count">%1$d favori(s)</string>
     <string name="favoris_undo">Annuler</string>
+    <string name="next_now">Maintenant</string>
+    <string name="next_in_min">Dans %1$d min</string>
+    <string name="next_in_hours">Dans %1$dh%2$02d</string>
+    <string name="next_none">Plus de départ aujourd\'hui</string>
 </resources>
