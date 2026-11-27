@@ -21,4 +21,12 @@
     <string name="detail_favorite">♥ Ajouter aux favoris</string>
     <string name="detail_no_more">Plus de départ aujourd\'hui</string>
     <string name="detail_favorite_soon">Les favoris arrivent à l\'étape 6</string>
+    <string name="routes_favorites">♥ Favoris</string>
+    <string name="detail_favorite_remove">♥ Retirer des favoris</string>
+    <string name="detail_favorite_added">Ajouté aux favoris</string>
+    <string name="detail_favorite_removed">Retiré des favoris</string>
+    <string name="favoris_title">Mes favoris</string>
+    <string name="favoris_empty">Aucun favori pour le moment</string>
+    <string name="favoris_count">%1$d favori(s)</string>
+    <string name="favoris_undo">Annuler</string>
 </resources>

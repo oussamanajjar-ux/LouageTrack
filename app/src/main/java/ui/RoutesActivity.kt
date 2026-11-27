@@ -6,7 +6,6 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -37,6 +36,7 @@ class RoutesActivity : AppCompatActivity() {
         tvCount = findViewById(R.id.tvCount)
         val tvWelcome = findViewById<TextView>(R.id.tvWelcome)
         val btnLogout = findViewById<MaterialButton>(R.id.btnLogout)
+        val btnFavorites = findViewById<MaterialButton>(R.id.btnFavorites)
         val rv = findViewById<RecyclerView>(R.id.rvTrajets)
         val chipGroup = findViewById<ChipGroup>(R.id.chipGroup)
 
@@ -47,17 +47,11 @@ class RoutesActivity : AppCompatActivity() {
         // Load routes from JSON
         tousLesTrajets = TrajetRepository.chargerDepuisJSON(this)
 
-        // RecyclerView
+        // RecyclerView: tapping a card opens the detail screen
         adapter = TrajetAdapter(tousLesTrajets) { trajet ->
-            // Step 5: open the detail screen
             val intent = Intent(this, DetailActivity::class.java)
             intent.putExtra("TRAJET", trajet)
             startActivity(intent)
-            Toast.makeText(
-                this,
-                "${trajet.depart} → ${trajet.destination}",
-                Toast.LENGTH_SHORT
-            ).show()
         }
         rv.layoutManager = LinearLayoutManager(this)
         rv.adapter = adapter
@@ -82,6 +76,11 @@ class RoutesActivity : AppCompatActivity() {
             override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
             override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
         })
+
+        // Favorites screen
+        btnFavorites.setOnClickListener {
+            startActivity(Intent(this, FavorisActivity::class.java))
+        }
 
         // Logout (the username stays saved if Remember Me is active)
         btnLogout.setOnClickListener {

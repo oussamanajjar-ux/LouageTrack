@@ -20,6 +20,12 @@
             android:layout_weight="1"
             android:textSize="22sp"
             android:textStyle="bold" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFavorites"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/routes_favorites" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogout"

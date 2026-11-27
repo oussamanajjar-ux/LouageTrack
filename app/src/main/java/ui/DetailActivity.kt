@@ -1,5 +1,6 @@
 package com.example.louagetrack.ui
 
+import com.example.louagetrack.data.FavorisDBHelper
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Build
@@ -63,10 +64,30 @@ class DetailActivity : AppCompatActivity() {
         }
 
         // Buttons
+        // Buttons
         findViewById<MaterialButton>(R.id.btnBack).setOnClickListener { finish() }
-        findViewById<MaterialButton>(R.id.btnFavorite).setOnClickListener {
-            // Step 6 will save the route in SQLite here
-            Toast.makeText(this, R.string.detail_favorite_soon, Toast.LENGTH_SHORT).show()
+
+        val db = FavorisDBHelper(this)
+        val btnFavorite = findViewById<MaterialButton>(R.id.btnFavorite)
+
+        fun majBouton() {
+            btnFavorite.setText(
+                if (db.estFavori(trajet.id)) R.string.detail_favorite_remove
+                else R.string.detail_favorite
+            )
+        }
+        majBouton()
+
+        btnFavorite.setOnClickListener {
+            if (db.estFavori(trajet.id)) {
+                db.supprimer(trajet.id)
+                Toast.makeText(this, R.string.detail_favorite_removed, Toast.LENGTH_SHORT).show()
+            } else {
+                db.ajouter(trajet.id)
+                Toast.makeText(this, R.string.detail_favorite_added, Toast.LENGTH_SHORT).show()
+            }
+            majBouton()
+        }
         }
     }
 
@@ -93,4 +114,3 @@ class DetailActivity : AppCompatActivity() {
         "Métro" -> "🚇"
         else -> "🚏"
     }
-}

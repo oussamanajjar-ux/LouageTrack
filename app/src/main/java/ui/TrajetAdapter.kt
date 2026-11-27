@@ -37,6 +37,7 @@ class TrajetAdapter(
     }
 
     override fun getItemCount() = items.size
+    fun getItem(position: Int): Trajet = items[position]
 
     fun update(newItems: List<Trajet>) {
         items = newItems
